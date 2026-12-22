@@ -650,7 +650,7 @@ if (archStage) {
   root.setAttribute("aria-label", "Uletap AI assistant");
   root.innerHTML = `
     <div class="agent-panel" role="dialog" aria-label="Uletap AI Agent" hidden>
-      <div class="agent-head-bar">
+      <div class="agent-head-bar" data-agent-drag>
         <div class="agent-id">
           <div class="agent-mini">${botSvg("agent-mini-svg", "agM")}</div>
           <div>
@@ -658,6 +658,7 @@ if (archStage) {
             <span>Online · Ready to help</span>
           </div>
         </div>
+        <span class="agent-drag-hint" aria-hidden="true">Drag to move</span>
         <button class="agent-close" type="button" data-agent-close aria-label="Close assistant">×</button>
       </div>
       <div class="agent-messages" data-agent-log aria-live="polite">
@@ -678,16 +679,106 @@ if (archStage) {
 
   const panel = root.querySelector(".agent-panel");
   const launcher = root.querySelector("[data-agent-launcher]");
+  const dragBar = root.querySelector("[data-agent-drag]");
   const greetBtn = root.querySelector("[data-agent-greet]");
   const closeBtn = root.querySelector("[data-agent-close]");
   const log = root.querySelector("[data-agent-log]");
   const qBtns = [...root.querySelectorAll("[data-agent-q]")];
+  const POS_KEY = "uletap_agent_pos";
   let replyTimer = 0;
+  let suppressClick = false;
+
+  function applyPosition(left, top, save = false) {
+    const rect = root.getBoundingClientRect();
+    const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
+    const maxTop = Math.max(8, window.innerHeight - rect.height - 8);
+    const clampedLeft = Math.min(Math.max(8, left), maxLeft);
+    const clampedTop = Math.min(Math.max(8, top), maxTop);
+
+    root.style.left = `${clampedLeft}px`;
+    root.style.top = `${clampedTop}px`;
+    root.style.right = "auto";
+    root.style.bottom = "auto";
+    root.classList.toggle("is-left", clampedLeft + rect.width / 2 < window.innerWidth / 2);
+    root.classList.toggle("is-top", clampedTop + rect.height / 2 < window.innerHeight / 2);
+
+    if (save) {
+      try {
+        localStorage.setItem(POS_KEY, JSON.stringify({ left: clampedLeft, top: clampedTop }));
+      } catch {}
+    }
+  }
+
+  function restorePosition() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(POS_KEY) || "null");
+      if (saved && Number.isFinite(saved.left) && Number.isFinite(saved.top)) {
+        applyPosition(saved.left, saved.top);
+      }
+    } catch {}
+  }
+
+  function enableDrag(handle) {
+    handle.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0 || event.target.closest("button:not([data-agent-launcher])")) return;
+      const startX = event.clientX;
+      const startY = event.clientY;
+      const rect = root.getBoundingClientRect();
+      const origLeft = rect.left;
+      const origTop = rect.top;
+      let moved = false;
+
+      handle.setPointerCapture(event.pointerId);
+
+      const onMove = (moveEvent) => {
+        const dx = moveEvent.clientX - startX;
+        const dy = moveEvent.clientY - startY;
+        if (!moved && Math.hypot(dx, dy) > 5) {
+          moved = true;
+          root.classList.add("is-dragging");
+        }
+        if (moved) applyPosition(origLeft + dx, origTop + dy);
+      };
+
+      const onEnd = () => {
+        if (moved) {
+          suppressClick = true;
+          const endRect = root.getBoundingClientRect();
+          applyPosition(endRect.left, endRect.top, true);
+          setTimeout(() => { suppressClick = false; }, 40);
+        }
+        root.classList.remove("is-dragging");
+        handle.removeEventListener("pointermove", onMove);
+        handle.removeEventListener("pointerup", onEnd);
+        handle.removeEventListener("pointercancel", onEnd);
+      };
+
+      handle.addEventListener("pointermove", onMove);
+      handle.addEventListener("pointerup", onEnd);
+      handle.addEventListener("pointercancel", onEnd);
+    });
+  }
+
+  enableDrag(launcher);
+  enableDrag(dragBar);
+  restorePosition();
+  window.addEventListener("resize", () => {
+    if (root.style.left) {
+      const rect = root.getBoundingClientRect();
+      applyPosition(rect.left, rect.top);
+    }
+  });
 
   function setOpen(open) {
     panel.hidden = !open;
     root.classList.toggle("is-open", open);
     launcher.setAttribute("aria-expanded", String(open));
+    if (root.style.left) {
+      requestAnimationFrame(() => {
+        const rect = root.getBoundingClientRect();
+        applyPosition(rect.left, rect.top);
+      });
+    }
     if (open) {
       qBtns[0]?.focus();
     } else {
@@ -727,7 +818,10 @@ if (archStage) {
     }, 520);
   }
 
-  launcher.addEventListener("click", () => setOpen(panel.hidden));
+  launcher.addEventListener("click", () => {
+    if (suppressClick) return;
+    setOpen(panel.hidden);
+  });
   greetBtn.addEventListener("click", () => setOpen(true));
   closeBtn.addEventListener("click", () => setOpen(false));
   qBtns.forEach((btn) => {
@@ -737,3 +831,148 @@ if (archStage) {
     if (event.key === "Escape" && !panel.hidden) setOpen(false);
   });
 })();
+
+/* Multi-Agent Hero Image Sliders (About & Services) */
+for (const slider of document.querySelectorAll("[data-hero-slider]")) {
+  const slides = [...slider.querySelectorAll(".hero-slide")];
+  const dots = [...slider.querySelectorAll("[data-hero-dot]")];
+  const prevBtn = slider.querySelector("[data-hero-prev]");
+  const nextBtn = slider.querySelector("[data-hero-next]");
+  const intervalMs = Number(slider.dataset.interval || 4000);
+  if (slides.length < 2) continue;
+
+  let current = 0;
+  let hovered = false;
+  let timer = 0;
+
+  function render() {
+    slides.forEach((slide, i) => {
+      const active = i === current;
+      slide.classList.toggle("is-active", active);
+      slide.setAttribute("aria-hidden", String(!active));
+    });
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("is-active", i === current);
+      dot.setAttribute("aria-pressed", String(i === current));
+    });
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!reducedMotion.matches && !hovered && !document.hidden) {
+      timer = setTimeout(() => {
+        current = (current + 1) % slides.length;
+        render();
+        schedule();
+      }, intervalMs);
+    }
+  }
+
+  function goTo(index) {
+    current = (index + slides.length) % slides.length;
+    render();
+    schedule();
+  }
+
+  dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
+  prevBtn?.addEventListener("click", () => goTo(current - 1));
+  nextBtn?.addEventListener("click", () => goTo(current + 1));
+  slider.addEventListener("mouseenter", () => { hovered = true; schedule(); });
+  slider.addEventListener("mouseleave", () => { hovered = false; schedule(); });
+  document.addEventListener("visibilitychange", schedule);
+  reducedMotion.addEventListener("change", schedule);
+
+  render();
+  schedule();
+}
+
+/* Cybersecurity Courses Horizontal Slide Format */
+for (const cyber of document.querySelectorAll("[data-cyber-slider]")) {
+  const track = cyber.querySelector(".cyber-track");
+  const slides = [...cyber.querySelectorAll(".cyber-slide")];
+  const dots = [...cyber.querySelectorAll("[data-cyber-dot]")];
+  const prevBtn = cyber.querySelector("[data-cyber-prev]");
+  const nextBtn = cyber.querySelector("[data-cyber-next]");
+  const toggleBtn = cyber.querySelector("[data-cyber-toggle]");
+  const progress = cyber.querySelector("[data-cyber-progress]");
+  const intervalMs = Number(cyber.dataset.interval || 3400);
+  if (!track || slides.length < 2) continue;
+
+  cyber.style.setProperty("--cyber-dur", `${intervalMs}ms`);
+  let current = 0;
+  let paused = false;
+  let hovered = false;
+  let inView = false;
+  let timer = 0;
+
+  function running() {
+    return !reducedMotion.matches && !paused && !hovered && inView && !document.hidden;
+  }
+
+  function restartBar() {
+    if (!progress) return;
+    progress.classList.remove("is-running");
+    void progress.offsetWidth;
+    if (running()) progress.classList.add("is-running");
+  }
+
+  function render() {
+    if (!reducedMotion.matches) {
+      track.style.transform = `translateX(-${current * 100}%)`;
+    } else {
+      track.style.transform = "none";
+    }
+    slides.forEach((slide, i) => {
+      slide.setAttribute("aria-hidden", String(!reducedMotion.matches && i !== current));
+    });
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("is-active", i === current);
+      dot.setAttribute("aria-pressed", String(i === current));
+    });
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    restartBar();
+    if (running()) {
+      timer = setTimeout(() => {
+        current = (current + 1) % slides.length;
+        render();
+        schedule();
+      }, intervalMs);
+    }
+  }
+
+  function goTo(index) {
+    current = (index + slides.length) % slides.length;
+    render();
+    schedule();
+  }
+
+  dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
+  prevBtn?.addEventListener("click", () => goTo(current - 1));
+  nextBtn?.addEventListener("click", () => goTo(current + 1));
+  toggleBtn?.addEventListener("click", () => {
+    paused = !paused;
+    toggleBtn.textContent = paused ? "Resume" : "Pause";
+    toggleBtn.setAttribute("aria-pressed", String(paused));
+    schedule();
+  });
+  cyber.addEventListener("mouseenter", () => { hovered = true; schedule(); });
+  cyber.addEventListener("mouseleave", () => { hovered = false; schedule(); });
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      schedule();
+    }, { threshold: 0.25 }).observe(cyber);
+  } else {
+    inView = true;
+  }
+
+  document.addEventListener("visibilitychange", schedule);
+  reducedMotion.addEventListener("change", () => { render(); schedule(); });
+
+  render();
+  schedule();
+}

@@ -11,7 +11,7 @@ if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
 if (false && !matchMedia("(prefers-reduced-motion: reduce)").matches)
   document.documentElement.classList.add("show-intro");
 </script>
-<link rel="stylesheet" href="../assets/site.css?v=20261222b"><noscript><style>@media(max-width:800px){.nav nav{display:flex;position:static;grid-column:1/-1;box-shadow:none;flex-wrap:wrap;gap:1rem;padding:0}.menu-toggle{display:none}}</style></noscript><script src="../assets/site.js?v=20261222b" defer></script></head>
+<link rel="stylesheet" href="../assets/site.css?v=20261222e"><noscript><style>@media(max-width:800px){.nav nav{display:flex;position:static;grid-column:1/-1;box-shadow:none;flex-wrap:wrap;gap:1rem;padding:0}.menu-toggle{display:none}}</style></noscript><script src="../assets/site.js?v=20261222e" defer></script></head>
 <body><div class="intro" aria-hidden="true"><div class="intro-book"><img src="../assets/mark.png" alt=""><i></i><i></i></div><div class="intro-wordmark"><span class="brand-name">Uletap</span><span class="brand-tagline">Knowledge to Wealth</span></div></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header">
@@ -25,7 +25,33 @@ if (false && !matchMedia("(prefers-reduced-motion: reduce)").matches)
 </header>
 <main id="main"><section class="page-hero"><div class="wrap page-hero-grid">
 <div><p class="eyebrow">About Uletap</p><h1>From the classroom to an IT career</h1><p class="lede">Uletap bridges the gap between college education and real IT work through practical training, mentorship and career support.</p></div>
-<figure class="page-hero-photo"><img src="../assets/cooperating-agents.webp" alt="Three specialized AI agents exchange data through a shared workflow." width="750" height="500" fetchpriority="high"></figure>
+<div class="hero-slider" data-hero-slider data-interval="4000" aria-label="Multi-agent workflow and mentorship slides">
+  <div class="hero-slider-viewport">
+    <figure class="hero-slide is-active" aria-hidden="false">
+      <img src="../assets/agents-workflow-network.jpg" alt="Multiple specialized AI agent nodes connected by glowing blue, teal, and lime-green workflow pathways." fetchpriority="high">
+      <figcaption><span class="hero-slide-badge">Slide 01</span> Cooperating AI agents managing end-to-end workflows</figcaption>
+    </figure>
+    <figure class="hero-slide" aria-hidden="true">
+      <img src="../assets/about-mentorship-lab.jpg" alt="A senior IT mentor guiding engineers around cloud architecture and AI workflow monitors.">
+      <figcaption><span class="hero-slide-badge">Slide 02</span> Hands-on mentorship from trainers &amp; cloud architects</figcaption>
+    </figure>
+    <figure class="hero-slide" aria-hidden="true">
+      <img src="../assets/cooperating-agents.webp" alt="Three specialized AI agents exchanging data through a shared workflow.">
+      <figcaption><span class="hero-slide-badge">Slide 03</span> Real-world multi-agent systems &amp; placement prep</figcaption>
+    </figure>
+  </div>
+  <div class="hero-slider-bar">
+    <div class="hero-dots" role="group" aria-label="Choose About slide">
+      <button type="button" class="hero-dot is-active" data-hero-dot="0" aria-pressed="true" aria-label="Show slide 1"></button>
+      <button type="button" class="hero-dot" data-hero-dot="1" aria-pressed="false" aria-label="Show slide 2"></button>
+      <button type="button" class="hero-dot" data-hero-dot="2" aria-pressed="false" aria-label="Show slide 3"></button>
+    </div>
+    <div class="hero-slider-nav">
+      <button type="button" class="hero-nav-btn" data-hero-prev aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button type="button" class="hero-nav-btn" data-hero-next aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+  </div>
+</div>
 </div></section>
 <section class="proof" aria-label="Uletap achievements"><div class="wrap stat-grid"><div class="stat"><span class="icon-tile"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4"/><circle cx="9" cy="7" r="4"/><path d="M16 3a4 4 0 0 1 0 8"/></svg></span><div><strong data-count="100">100+</strong><span>Students placed</span></div></div><div class="stat"><span class="icon-tile"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6a8 8 0 0 0-8-2H2v15h2a8 8 0 0 1 8 2 8 8 0 0 1 8-2h2V4h-2a8 8 0 0 0-8 2v15"/></svg></span><div><strong data-count="15">15+</strong><span>Years of training</span></div></div><div class="stat"><span class="icon-tile"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><div><strong data-count="10">10+</strong><span>Years of placement expertise</span></div></div><div class="stat"><span class="icon-tile"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="m8 12-2 9 6-3 6 3-2-9"/></svg></span><div><strong data-count="20">20+</strong><span>Employees & expert mentors</span></div></div></div></section>
 <section class="section"><div class="wrap story-grid"><article class="story" data-reveal><p class="eyebrow">Our journey</p><h2>15+ years of hands-on training</h2><p>Alongside technical training, Uletap brings 10+ years of dedicated placement support. Learners can practice skills in labs and prepare to explain their work to employers.</p></article><article class="story" data-reveal><p class="eyebrow">Our team</p><h2>20+ employees and expert mentors</h2><p>Experienced trainers, cloud architects and placement coordinators support learners through training, project work and interview preparation.</p></article></div></section>
