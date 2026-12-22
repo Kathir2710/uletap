@@ -73,12 +73,9 @@ const book = document.querySelector("[data-book]");
 if (book && "IntersectionObserver" in window) {
   const stage = book.querySelector(".book-inner");
   const pages = [...stage.querySelectorAll("[data-course]")];
-  const toolbar = book.querySelector(".book-toolbar");
-  const pause = book.querySelector("[data-book-pause]");
   const linkedCourse = pages.findIndex((page) => "#" + page.id === location.hash);
   let current = Math.max(0, linkedCourse);
   let inView = false;
-  let paused = false;
   let timer;
 
   function showCourse() {
@@ -107,7 +104,7 @@ if (book && "IntersectionObserver" in window) {
   function scheduleTurn() {
     clearTimeout(timer);
     const reading = stage.contains(document.activeElement);
-    if (!reducedMotion.matches && inView && !document.hidden && !paused && !reading) {
+    if (!reducedMotion.matches && inView && !document.hidden && !reading) {
       timer = setTimeout(turnPage, 3000);
     }
   }
@@ -115,7 +112,6 @@ if (book && "IntersectionObserver" in window) {
   function updateBookMotion() {
     stage.querySelector(".turning-leaf")?.remove();
     book.classList.toggle("enhanced", !reducedMotion.matches);
-    toolbar.hidden = reducedMotion.matches;
     showCourse();
     scheduleTurn();
   }
@@ -126,11 +122,6 @@ if (book && "IntersectionObserver" in window) {
   }, { threshold: .32 }).observe(book);
   stage.addEventListener("focusin", scheduleTurn);
   stage.addEventListener("focusout", () => queueMicrotask(scheduleTurn));
-  pause.addEventListener("click", () => {
-    paused = !paused;
-    pause.textContent = paused ? "Resume page turns" : "Pause page turns";
-    scheduleTurn();
-  });
   document.addEventListener("visibilitychange", scheduleTurn);
   reducedMotion.addEventListener("change", updateBookMotion);
   updateBookMotion();
@@ -201,13 +192,9 @@ for (const stages of document.querySelectorAll("[data-stage-slider]")) {
   if (!("IntersectionObserver" in window)) break;
 
   const slides = [...stages.querySelectorAll(".stage-slide")];
-  const toggle = stages.querySelector("[data-stage-toggle]");
   const interval = Number(stages.dataset.interval || 2000);
-  const pauseLabel = toggle.textContent;
-  const resumeLabel = pauseLabel.replace("Pause", "Resume");
   let current = 0;
   let visible = false;
-  let paused = false;
   let timer;
 
   function showStage() {
@@ -220,7 +207,7 @@ for (const stages of document.querySelectorAll("[data-stage-slider]")) {
 
   function scheduleStage() {
     clearTimeout(timer);
-    if (visible && !paused && !document.hidden && !reducedMotion.matches) {
+    if (visible && !document.hidden && !reducedMotion.matches) {
       timer = setTimeout(() => {
         current = (current + 1) % slides.length;
         showStage();
@@ -231,7 +218,6 @@ for (const stages of document.querySelectorAll("[data-stage-slider]")) {
 
   function updateStageMotion() {
     stages.classList.toggle("sliding-stages", !reducedMotion.matches);
-    toggle.hidden = reducedMotion.matches;
     showStage();
     scheduleStage();
   }
@@ -240,11 +226,6 @@ for (const stages of document.querySelectorAll("[data-stage-slider]")) {
     visible = entry.isIntersecting;
     scheduleStage();
   }, { threshold: .4 }).observe(stages);
-  toggle.addEventListener("click", () => {
-    paused = !paused;
-    toggle.textContent = paused ? resumeLabel : pauseLabel;
-    scheduleStage();
-  });
   document.addEventListener("visibilitychange", scheduleStage);
   reducedMotion.addEventListener("change", updateStageMotion);
   updateStageMotion();
@@ -269,8 +250,6 @@ if (archStage) {
   const stepDots = [...archStage.querySelectorAll("[data-arch-jump]")];
   const stepItems = [...archStage.querySelectorAll(".arch-step-item")];
   const phaseLabel = archStage.querySelector("[data-arch-phase-label]");
-  const toggleBtn = archStage.querySelector("[data-arch-toggle]");
-  const toggleLabel = archStage.querySelector("[data-arch-toggle-label]");
   const prevBtn = archStage.querySelector("[data-arch-prev]");
   const nextBtn = archStage.querySelector("[data-arch-next]");
   const progressBar = archStage.querySelector("[data-arch-progress]");
@@ -284,7 +263,6 @@ if (archStage) {
   const intervalMs = Number(archStage.dataset.interval || 3600);
 
   let current = 0;
-  let userPaused = false;
   let hovered = false;
   let inView = false;
   let timerId = 0;
@@ -295,7 +273,7 @@ if (archStage) {
   archStage.style.setProperty("--arch-dur", `${intervalMs}ms`);
 
   function isAutoRunning() {
-    return !reducedMotion.matches && !userPaused && !hovered && inView && !document.hidden;
+    return !reducedMotion.matches && !hovered && inView && !document.hidden;
   }
 
   function svgEl(tag, attrs = {}) {
@@ -400,7 +378,7 @@ if (archStage) {
     const dt = Math.min((now - lastFrame) / 1000, 0.08);
     lastFrame = now;
 
-    if (!reducedMotion.matches && !userPaused && inView && !document.hidden) {
+    if (!reducedMotion.matches && inView && !document.hidden) {
       for (const wire of wireEntries) {
         if (!wire.length || wire.index >= current) continue;
         const isLeading = wire.index === current - 1;
@@ -511,15 +489,6 @@ if (archStage) {
     scheduleNext();
   }
 
-  function setPaused(nextPaused) {
-    userPaused = nextPaused;
-    archStage.classList.toggle("is-paused", userPaused || reducedMotion.matches);
-    toggleBtn.setAttribute("aria-pressed", String(userPaused));
-    toggleBtn.setAttribute("aria-label", userPaused ? "Play live animation" : "Pause live animation");
-    toggleLabel.textContent = userPaused ? "Play" : "Pause";
-    scheduleNext();
-  }
-
   nodes.forEach((node, index) => {
     node.addEventListener("click", (event) => {
       if (event.target.closest(".arch-node-link")) return;
@@ -539,7 +508,6 @@ if (archStage) {
 
   prevBtn.addEventListener("click", () => setActiveStep(current - 1));
   nextBtn.addEventListener("click", () => setActiveStep(current + 1));
-  toggleBtn.addEventListener("click", () => setPaused(!userPaused));
 
   archStage.addEventListener("mouseenter", () => {
     hovered = true;
@@ -565,13 +533,11 @@ if (archStage) {
   window.addEventListener("resize", drawWires);
   document.addEventListener("visibilitychange", scheduleNext);
   reducedMotion.addEventListener("change", () => {
-    archStage.classList.toggle("is-paused", userPaused || reducedMotion.matches);
-    toggleBtn.hidden = reducedMotion.matches;
+    archStage.classList.toggle("is-paused", reducedMotion.matches);
     syncWireStates();
     scheduleNext();
   });
 
-  toggleBtn.hidden = reducedMotion.matches;
   archStage.classList.toggle("is-paused", reducedMotion.matches);
   setActiveStep(0, { instant: true });
   requestAnimationFrame(() => {
@@ -893,20 +859,18 @@ for (const cyber of document.querySelectorAll("[data-cyber-slider]")) {
   const dots = [...cyber.querySelectorAll("[data-cyber-dot]")];
   const prevBtn = cyber.querySelector("[data-cyber-prev]");
   const nextBtn = cyber.querySelector("[data-cyber-next]");
-  const toggleBtn = cyber.querySelector("[data-cyber-toggle]");
   const progress = cyber.querySelector("[data-cyber-progress]");
   const intervalMs = Number(cyber.dataset.interval || 3400);
   if (!track || slides.length < 2) continue;
 
   cyber.style.setProperty("--cyber-dur", `${intervalMs}ms`);
   let current = 0;
-  let paused = false;
   let hovered = false;
   let inView = false;
   let timer = 0;
 
   function running() {
-    return !reducedMotion.matches && !paused && !hovered && inView && !document.hidden;
+    return !reducedMotion.matches && !hovered && inView && !document.hidden;
   }
 
   function restartBar() {
@@ -952,12 +916,6 @@ for (const cyber of document.querySelectorAll("[data-cyber-slider]")) {
   dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
   prevBtn?.addEventListener("click", () => goTo(current - 1));
   nextBtn?.addEventListener("click", () => goTo(current + 1));
-  toggleBtn?.addEventListener("click", () => {
-    paused = !paused;
-    toggleBtn.textContent = paused ? "Resume" : "Pause";
-    toggleBtn.setAttribute("aria-pressed", String(paused));
-    schedule();
-  });
   cyber.addEventListener("mouseenter", () => { hovered = true; schedule(); });
   cyber.addEventListener("mouseleave", () => { hovered = false; schedule(); });
 

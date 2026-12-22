@@ -30,9 +30,9 @@ button{cursor:pointer}
 .brand-tagline{font-size:.66rem;letter-spacing:.11em;font-weight:800;line-height:1.15}
 .header .brand-mark{animation:brand-mark-in .8s ease-out both}
 .header .brand-name{background:linear-gradient(102deg,#213eaa,#5426ac,#a12962,#9a420d,#356c19,#116587,#213eaa);background-size:160% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brand-colors 3.8s ease-in-out both}
-.footer .brand-name{background:linear-gradient(102deg,#60a5fa,#a78bfa,#f472b6,#fb923c,#c5f36b,#22d3ee,#60a5fa);background-size:180% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brand-colors 4.2s ease-in-out both}
-.header .brand-tagline{background:linear-gradient(95deg,#1d4ed8 0%,#0284c7 30%,#0d9488 62%,#16a34a 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tagline-colors 4.8s ease-in-out infinite alternate}
-.footer .brand-tagline,.intro-wordmark .brand-tagline,.hero .brand-eyebrow{background:linear-gradient(95deg,#60a5fa 0%,#38bdf8 30%,#2dd4bf 62%,#c5f36b 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tagline-colors 4.8s ease-in-out infinite alternate}
+.footer .brand-name{color:#fff}
+.header .brand-tagline{color:var(--navy)}
+.intro-wordmark .brand-tagline,.hero .brand-eyebrow{background:linear-gradient(95deg,#60a5fa 0%,#38bdf8 30%,#2dd4bf 62%,#c5f36b 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tagline-colors 4.8s ease-in-out infinite alternate}
 .hero .brand-eyebrow>span{background:linear-gradient(90deg,#38bdf8,#2dd4bf,#c5f36b);flex:none}
 .logo:hover .brand-mark{animation:brand-mark-in .65s ease-out both}
 @keyframes brand-mark-in{0%{transform:perspective(200px) rotateY(-40deg) translateY(3px)}65%{transform:perspective(200px) rotateY(12deg) translateY(-2px)}100%{transform:perspective(200px) rotateY(0)}}
@@ -283,7 +283,7 @@ button{cursor:pointer}
 .footer{background:var(--deep);color:white}
 .footer-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:2rem;padding-block:3.25rem 2.4rem}
 .footer .logo{color:#fff}
-.footer .brand-tagline{color:var(--lime)}
+.footer .brand-tagline{color:#fff}
 .footer p{color:#c7d4eb;margin:.9rem 0 0;max-width:32ch}
 .footer h2{font-size:1rem;letter-spacing:0;margin:0 0 .7rem}
 .footer a:not(.logo){display:block;width:fit-content;color:#d5e0f0;font-size:.94rem;text-decoration:none;margin:.3rem 0;overflow-wrap:anywhere}
@@ -355,6 +355,7 @@ button{cursor:pointer}
 .cyber-card{border-left:3px solid var(--blue)}
 .tint + .callback-section,.cert-strip + .callback-section{padding-top:clamp(56px,7vw,102px)}
 .form-layout{grid-template-columns:1.4fr 1fr}
+.enrollment-form{max-width:760px}
 .form-card{background:#fff;border:1px solid var(--muted);border-radius:var(--radius);padding:clamp(20px,4vw,38px);box-shadow:var(--shadow)}
 .form-card h1,.form-card h2,.form-aside h2{font-size:clamp(1.45rem,2.75vw,2.1rem)}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.35rem 0}
