@@ -580,3 +580,160 @@ if (archStage) {
   });
   window.addEventListener("load", drawWires, { once: true });
 }
+
+/* Dancing AI Agent Bot Widget (4 fixed default questions only) */
+(() => {
+  if (document.querySelector("[data-agent-bot]")) return;
+  const siteScript = document.querySelector('script[src*="assets/site.js"]');
+  const siteBase = siteScript
+    ? new URL("../", siteScript.src).href
+    : new URL("./", document.baseURI).href;
+
+  const pageUrl = (path) => new URL(path, siteBase).href;
+
+  const faqItems = [
+    {
+      q: "What courses does Uletap offer?",
+      html: `<p>Uletap offers 6 hands-on tracks: <strong>Python Automation</strong>, <strong>Datacenter Operations</strong>, <strong>Cloud MAAS</strong>, <strong>Kubernetes with CI/CD</strong>, <strong>Mastering Cloud / Claude</strong>, and <strong>AI and Its Agents</strong>.</p><p><a href="${pageUrl("services/index.html#training")}">Explore all courses →</a></p>`
+    },
+    {
+      q: "How does placement support work?",
+      html: `<p>Our 5-step process covers: <strong>01</strong> Skill Assessment, <strong>02</strong> Hands-on Training, <strong>03</strong> Certification, <strong>04</strong> Resume &amp; Mock Interviews, and <strong>05</strong> Job Placement in India &amp; the Middle East.</p><p><a href="${pageUrl("about/index.html#placements")}">View placement process →</a></p>`
+    },
+    {
+      q: "Do you provide freelancing mentorship?",
+      html: `<p>Yes! Mentors guide you on finding suitable client projects, scoping and delivering real work, and turning completed projects into a strong portfolio.</p><p><a href="${pageUrl("services/index.html#freelancing")}">Explore freelancing track →</a></p>`
+    },
+    {
+      q: "How can I register or contact Uletap?",
+      html: `<p>Call or WhatsApp <a href="tel:+919845046406">+91 98450 46406</a>, email <a href="mailto:uletapteam@gmail.com">uletapteam@gmail.com</a>, or submit your details online.</p><p><a href="${pageUrl("registration/index.html")}">Register now →</a> &nbsp;·&nbsp; <a href="${pageUrl("contact/index.html")}">Contact Us →</a></p>`
+    }
+  ];
+
+  const botSvg = (cls = "agent-svg", idPrefix = "agL") => `
+    <svg class="${cls}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <g class="agent-arm-l">
+        <rect x="6" y="34" width="9" height="16" rx="4.5" fill="#60a5fa" stroke="#0b1d3a" stroke-width="1.5"/>
+        <circle cx="10.5" cy="51" r="4" fill="#c5f36b"/>
+      </g>
+      <g class="agent-arm-r">
+        <rect x="49" y="34" width="9" height="16" rx="4.5" fill="#a78bfa" stroke="#0b1d3a" stroke-width="1.5"/>
+        <circle cx="53.5" cy="51" r="4" fill="#c5f36b"/>
+      </g>
+      <rect x="17" y="33" width="30" height="22" rx="10" fill="url(#${idPrefix}Body)" stroke="#7dd3fc" stroke-width="1.5"/>
+      <circle cx="32" cy="44" r="5" fill="#0b1d3a" stroke="#22d3ee" stroke-width="1.5"/>
+      <circle cx="32" cy="44" r="2.2" fill="#c5f36b"/>
+      <g class="agent-head">
+        <line x1="32" y1="8" x2="32" y2="14" stroke="#93c5fd" stroke-width="2.4" stroke-linecap="round"/>
+        <circle class="agent-antenna-orb" cx="32" cy="6" r="3.6" fill="#22d3ee"/>
+        <rect x="14" y="13" width="36" height="22" rx="10" fill="url(#${idPrefix}Head)" stroke="#93c5fd" stroke-width="1.5"/>
+        <rect x="19" y="18" width="26" height="12" rx="6" fill="#061229"/>
+        <circle class="agent-eye" cx="26.5" cy="24" r="2.6" fill="#22d3ee"/>
+        <circle class="agent-eye" cx="37.5" cy="24" r="2.6" fill="#22d3ee"/>
+        <path d="M28.5 27.6c1.9 1.6 5.1 1.6 7 0" stroke="#c5f36b" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+      <defs>
+        <linearGradient id="${idPrefix}Head" x1="14" y1="13" x2="50" y2="35" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#f8fbff"/>
+          <stop offset="100%" stop-color="#c7dbff"/>
+        </linearGradient>
+        <linearGradient id="${idPrefix}Body" x1="17" y1="33" x2="47" y2="55" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#e0edff"/>
+          <stop offset="100%" stop-color="#93b4f5"/>
+        </linearGradient>
+      </defs>
+    </svg>`;
+
+  const root = document.createElement("aside");
+  root.className = "agent-bot";
+  root.setAttribute("data-agent-bot", "");
+  root.setAttribute("aria-label", "Uletap AI assistant");
+  root.innerHTML = `
+    <div class="agent-panel" role="dialog" aria-label="Uletap AI Agent" hidden>
+      <div class="agent-head-bar">
+        <div class="agent-id">
+          <div class="agent-mini">${botSvg("agent-mini-svg", "agM")}</div>
+          <div>
+            <strong>Uletap AI Agent</strong>
+            <span>Online · Ready to help</span>
+          </div>
+        </div>
+        <button class="agent-close" type="button" data-agent-close aria-label="Close assistant">×</button>
+      </div>
+      <div class="agent-messages" data-agent-log aria-live="polite">
+        <div class="agent-msg is-bot">
+          <p>Hi there! 👋 I’m the Uletap AI guide. Choose any of the <strong>4 questions</strong> below and I’ll answer it for you.</p>
+        </div>
+      </div>
+      <div class="agent-questions">
+        <p class="agent-q-label">Default questions</p>
+        ${faqItems.map((item, idx) => `<button class="agent-q-btn" type="button" data-agent-q="${idx}">${item.q}</button>`).join("")}
+      </div>
+    </div>
+    <button class="agent-greet" type="button" data-agent-greet><span class="agent-greet-dot" aria-hidden="true"></span> Hi there! Ask me 👋</button>
+    <button class="agent-launcher" type="button" data-agent-launcher aria-expanded="false" aria-label="Open Uletap AI Agent">${botSvg("agent-svg", "agL")}</button>
+  `;
+
+  document.body.append(root);
+
+  const panel = root.querySelector(".agent-panel");
+  const launcher = root.querySelector("[data-agent-launcher]");
+  const greetBtn = root.querySelector("[data-agent-greet]");
+  const closeBtn = root.querySelector("[data-agent-close]");
+  const log = root.querySelector("[data-agent-log]");
+  const qBtns = [...root.querySelectorAll("[data-agent-q]")];
+  let replyTimer = 0;
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    root.classList.toggle("is-open", open);
+    launcher.setAttribute("aria-expanded", String(open));
+    if (open) {
+      qBtns[0]?.focus();
+    } else {
+      launcher.focus();
+    }
+  }
+
+  function appendMsg(role, html) {
+    const div = document.createElement("div");
+    div.className = `agent-msg is-${role}`;
+    div.innerHTML = html;
+    log.append(div);
+    log.scrollTop = log.scrollHeight;
+    return div;
+  }
+
+  function askQuestion(index) {
+    const item = faqItems[index];
+    if (!item) return;
+    clearTimeout(replyTimer);
+
+    appendMsg("user", `<p>${item.q}</p>`);
+    if (reducedMotion.matches) {
+      appendMsg("bot", item.html);
+      return;
+    }
+
+    root.classList.add("is-thinking");
+    qBtns.forEach((btn) => { btn.disabled = true; });
+    const typing = appendMsg("bot", `<span class="agent-typing" aria-label="Thinking"><i></i><i></i><i></i></span>`);
+
+    replyTimer = setTimeout(() => {
+      typing.remove();
+      appendMsg("bot", item.html);
+      root.classList.remove("is-thinking");
+      qBtns.forEach((btn) => { btn.disabled = false; });
+    }, 520);
+  }
+
+  launcher.addEventListener("click", () => setOpen(panel.hidden));
+  greetBtn.addEventListener("click", () => setOpen(true));
+  closeBtn.addEventListener("click", () => setOpen(false));
+  qBtns.forEach((btn) => {
+    btn.addEventListener("click", () => askQuestion(Number(btn.dataset.agentQ)));
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !panel.hidden) setOpen(false);
+  });
+})();

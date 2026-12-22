@@ -29,11 +29,13 @@ button{cursor:pointer}
 .brand-name{font-size:1.75rem;line-height:.95;font-weight:800;letter-spacing:-.065em}
 .brand-tagline{font-size:.66rem;letter-spacing:.11em;font-weight:800;line-height:1.15}
 .header .brand-mark{animation:brand-mark-in .8s ease-out both}
-.header .brand-tagline{animation:slide-in .55s .22s both}
-.header .brand-name{background:linear-gradient(102deg,#213eaa,#5426ac,#a12962,#9a420d,#356c19,#116587,#213eaa);background-size:160% 100%;background-clip:text;color:transparent;animation:brand-colors 3.8s ease-in-out both}
+.header .brand-name{color:var(--navy);background:none;animation:none}
+.header .brand-tagline,.intro-wordmark .brand-tagline,.footer .brand-tagline,.hero .brand-eyebrow{background:linear-gradient(100deg,#2563eb 0%,#7c3aed 22%,#db2777 44%,#ea580c 64%,#16a34a 82%,#0891b2 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brand-colors 5.5s ease-in-out infinite alternate}
+.footer .brand-tagline,.intro-wordmark .brand-tagline,.hero .brand-eyebrow{background-image:linear-gradient(100deg,#60a5fa 0%,#c084fc 22%,#f472b6 44%,#fb923c 62%,#c5f36b 82%,#22d3ee 100%)}
+.hero .brand-eyebrow>span{background:linear-gradient(90deg,#60a5fa,#c084fc,#f472b6,#c5f36b);flex:none}
 .logo:hover .brand-mark{animation:brand-mark-in .65s ease-out both}
 @keyframes brand-mark-in{0%{transform:perspective(200px) rotateY(-40deg) translateY(3px)}65%{transform:perspective(200px) rotateY(12deg) translateY(-2px)}100%{transform:perspective(200px) rotateY(0)}}
-@keyframes brand-colors{0%{background-position:100% 50%;opacity:.6;transform:translateY(4px)}30%{opacity:1;transform:translateY(0)}100%{background-position:0 50%}}
+@keyframes brand-colors{0%{background-position:0% 50%}100%{background-position:100% 50%}}
 .nav nav{display:flex;gap:2rem;align-items:center}
 .nav nav a{font-size:.9rem;font-weight:700;position:relative;display:block;color:#42516b;text-decoration:none;padding:.75rem 0}
 .nav nav a::after{content:"";position:absolute;bottom:6px;left:0;right:0;height:3px;border-radius:3px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .28s}
@@ -387,16 +389,15 @@ button{cursor:pointer}
 @media(max-width:800px){
   :root{--header-height:65px}
   .wrap{width:calc(100% - 42px)}
-  .nav{gap:.85rem;grid-template-columns:1fr auto auto}
+  .nav{gap:.85rem;grid-template-columns:1fr auto}
   .nav .brand-mark{width:31px}
   .nav .brand-name{font-size:1.55rem}
-  .menu-toggle{display:flex;grid-column:3;grid-row:1;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:42px;height:42px;border:1px solid var(--muted);background:#fff;border-radius:8px}
+  .menu-toggle{display:flex;grid-column:2;grid-row:1;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:42px;height:42px;border:1px solid var(--muted);background:#fff;border-radius:8px}
   .menu-toggle span:not(.sr-only){width:17px;height:2px;background:var(--navy);border-radius:2px;transition:transform .25s,opacity .2s}
   .menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(6px) rotate(45deg)}
   .menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
   .menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-  .nav-actions{grid-column:2;grid-row:1}
-  .nav-actions .button{min-height:41px;padding-inline:.75rem;font-size:.82rem}
+  .nav-actions{display:none}
   .nav nav{position:absolute;top:100%;left:0;right:0;padding:.55rem 21px 1rem;background:#fff;box-shadow:0 14px 20px #10224721;display:none;gap:0}
   .nav nav.open,.nav nav .mobile-register{display:block}
   .nav nav.open{animation:slide-in .25s both}
@@ -480,3 +481,130 @@ button{cursor:pointer}
 .featured-jobs .job-card:nth-child(2) .icon-tile{background:#dcefc7;color:#355f15}
 .featured-jobs .job-card li{border-top-color:#cbd9ed}
 .featured-jobs .job-card:nth-child(2) li{border-top-color:#cfdfc6}
+
+/* Contact Us Page — Colors & Animations */
+.contact-page .contact-intake{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 55% 65% at 10% 10%,#dbeafe 0%,transparent 65%),radial-gradient(ellipse 50% 60% at 92% 18%,#ede9fe 0%,transparent 65%),radial-gradient(ellipse 48% 52% at 75% 96%,#dcfce7 0%,transparent 68%),#f6f9ff}
+.contact-page .contact-intake::before,.contact-page .contact-intake::after{content:"";position:absolute;border-radius:50%;filter:blur(46px);opacity:.48;z-index:-1;pointer-events:none;animation:contact-orb-drift 11s ease-in-out infinite alternate}
+.contact-page .contact-intake::before{width:290px;height:290px;top:-70px;left:-60px;background:linear-gradient(135deg,#60a5fa,#818cf8)}
+.contact-page .contact-intake::after{width:260px;height:260px;bottom:-80px;right:-40px;background:linear-gradient(135deg,#c5f36b,#2dd4bf);animation-delay:-5s}
+@keyframes contact-orb-drift{from{transform:translate(0,0) scale(1)}to{transform:translate(26px,18px) scale(1.12)}}
+
+.contact-page .form-card{position:relative;overflow:hidden;border:1px solid #d5e1f7;box-shadow:0 22px 48px #17347218;animation:contact-card-in .65s cubic-bezier(.22,1,.36,1) both}
+.contact-page .form-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#2563eb,#7c3aed,#db2777,#16a34a,#0891b2);background-size:200% 100%;animation:brand-colors 6s ease-in-out infinite alternate}
+.contact-eyebrow{color:#6d28d9}
+.contact-eyebrow>span{background:linear-gradient(90deg,#2563eb,#7c3aed,#db2777)}
+.contact-page .form-card h1{background:linear-gradient(100deg,#0b1d3a,#254ed3,#6d28d9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.contact-page .field input,.contact-page .field textarea{transition:border-color .22s,box-shadow .22s,background .22s,transform .22s}
+.contact-page .field input:focus,.contact-page .field textarea:focus{border-color:#6366f1;box-shadow:0 0 0 4px #6366f124;background:#fff;transform:translateY(-1px)}
+.contact-page .form-card .button.primary{background:linear-gradient(105deg,#254ed3,#6d28d9);box-shadow:0 10px 22px #4338ca2e}
+.contact-page .form-card .button.primary:hover{background:linear-gradient(105deg,#1d4ed8,#5b21b6);box-shadow:0 14px 28px #4338ca42}
+
+.contact-page .contact-card{position:relative;overflow:hidden;border:1px solid #d7e3f7;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s;animation:contact-card-in .65s cubic-bezier(.22,1,.36,1) both}
+.contact-page .contact-card:nth-child(1){animation-delay:.1s;background:linear-gradient(160deg,#fff,#eef4ff);border-top:4px solid #2563eb}
+.contact-page .contact-card:nth-child(2){animation-delay:.2s;background:linear-gradient(160deg,#fff,#effbe6);border-top:4px solid #16a34a}
+.contact-page .contact-card:nth-child(3){animation-delay:.3s;background:linear-gradient(160deg,#fff,#f5f0ff);border-top:4px solid #7c3aed}
+.contact-page .contact-card:nth-child(1) .icon-tile{background:#dbeafe;color:#1d4ed8}
+.contact-page .contact-card:nth-child(2) .icon-tile{background:#dcfce7;color:#15803d}
+.contact-page .contact-card:nth-child(3) .icon-tile{background:#ede9fe;color:#6d28d9}
+.contact-page .contact-card:hover{transform:translateY(-5px);box-shadow:0 20px 36px #17347221}
+.contact-page .contact-card:hover .icon-tile{animation:contact-icon-pop .45s ease-out}
+.contact-page .contact-card:nth-child(1):hover{border-color:#60a5fa}
+.contact-page .contact-card:nth-child(2):hover{border-color:#4ade80}
+.contact-page .contact-card:nth-child(3):hover{border-color:#a78bfa}
+@keyframes contact-card-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes contact-icon-pop{0%{transform:scale(1) rotate(0)}45%{transform:scale(1.14) rotate(-8deg)}100%{transform:scale(1) rotate(0)}}
+
+.contact-page .contact-faq{background:linear-gradient(180deg,#fff,#f3f6ff)}
+.contact-page .faq details{border:1px solid #d9e4f8;border-radius:14px;background:#fff;padding:0;margin-bottom:12px;overflow:hidden;box-shadow:0 6px 18px #1028530a;transition:border-color .25s,box-shadow .25s,transform .25s}
+.contact-page .faq details:hover{border-color:#9bb6f5;transform:translateX(3px)}
+.contact-page .faq details[open]{border-color:#6366f1;box-shadow:0 12px 26px #4338ca18}
+.contact-page .faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;color:var(--navy);transition:background .2s,color .2s}
+.contact-page .faq summary::-webkit-details-marker{display:none}
+.contact-page .faq summary::after{content:"+";width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:#eef3ff;color:#254ed3;font-size:1.1rem;font-weight:800;line-height:1;transition:transform .28s,background .25s,color .25s}
+.contact-page .faq details[open] summary{background:linear-gradient(90deg,#eef3ff,#f5f0ff);color:#254ed3}
+.contact-page .faq details[open] summary::after{transform:rotate(45deg);background:#6d28d9;color:#fff}
+.contact-page .faq details p{margin:0;padding:12px 18px 16px;animation:slide-in .28s both}
+
+/* Dancing AI Agent Bot Widget */
+.agent-bot{position:fixed;right:20px;bottom:20px;z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+.agent-bot>*{pointer-events:auto}
+
+.agent-greet{position:relative;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(115deg,#0b1d3a,#1b3570);color:#fff;font-size:.8rem;font-weight:800;padding:8px 13px;border-radius:14px 14px 4px 14px;border:1px solid #4d73b899;box-shadow:0 12px 28px #08152e44;cursor:pointer;animation:agent-greet-in .5s .6s both,agent-greet-bob 3.2s 1.2s ease-in-out infinite;white-space:nowrap}
+.agent-greet::after{content:"";position:absolute;right:18px;bottom:-6px;width:10px;height:10px;background:#183067;border-right:1px solid #4d73b899;border-bottom:1px solid #4d73b899;transform:rotate(45deg)}
+.agent-greet .agent-greet-dot{width:8px;height:8px;border-radius:50%;background:#c5f36b;box-shadow:0 0 8px #c5f36b;flex:none}
+.agent-bot.is-open .agent-greet,.agent-greet[hidden]{display:none}
+@keyframes agent-greet-in{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes agent-greet-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+.agent-launcher{position:relative;width:76px;height:76px;padding:0;border:0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#2d5bff,#0b1d3a 74%);box-shadow:0 14px 32px #0b1d3a55,0 0 0 2px #78a5ff66 inset;display:grid;place-items:center;cursor:pointer;transition:transform .24s,box-shadow .24s}
+.agent-launcher:hover{transform:scale(1.07);box-shadow:0 18px 36px #1d4ed866,0 0 20px #22d3ee66}
+.agent-launcher::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px dashed #c5f36b88;animation:arch-spin 9s linear infinite;pointer-events:none}
+.agent-launcher::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 #38bdf855;animation:agent-ring-pulse 2.4s ease-out infinite;pointer-events:none}
+@keyframes agent-ring-pulse{0%{box-shadow:0 0 0 0 #38bdf866}70%{box-shadow:0 0 0 14px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+.agent-svg{width:62px;height:62px;overflow:visible;transform-origin:50% 80%;animation:agent-dance 2.2s ease-in-out infinite}
+.agent-bot.is-thinking .agent-svg{animation:agent-dance-fast .75s ease-in-out infinite}
+.agent-head{transform-origin:32px 30px;animation:agent-head-bob 2.2s ease-in-out infinite}
+.agent-arm-l{transform-origin:15px 38px;animation:agent-wave-l 1.1s ease-in-out infinite alternate}
+.agent-arm-r{transform-origin:49px 38px;animation:agent-wave-r 1.1s ease-in-out infinite alternate}
+.agent-eye{transform-origin:center;transform-box:fill-box;animation:agent-blink 4.2s ease-in-out infinite}
+.agent-antenna-orb{animation:agent-orb-glow 1.4s ease-in-out infinite alternate}
+@keyframes agent-dance{
+  0%,100%{transform:translateY(0) rotate(-4deg)}
+  25%{transform:translateY(-6px) rotate(3deg)}
+  50%{transform:translateY(-1px) rotate(5deg)}
+  75%{transform:translateY(-6px) rotate(-3deg)}
+}
+@keyframes agent-dance-fast{
+  0%,100%{transform:translateY(0) rotate(-8deg) scale(1.04)}
+  50%{transform:translateY(-7px) rotate(8deg) scale(1.06)}
+}
+@keyframes agent-head-bob{
+  0%,100%{transform:rotate(-5deg)}
+  50%{transform:rotate(5deg)}
+}
+@keyframes agent-wave-l{from{transform:rotate(-16deg)}to{transform:rotate(26deg)}}
+@keyframes agent-wave-r{from{transform:rotate(18deg)}to{transform:rotate(-32deg)}}
+@keyframes agent-blink{0%,46%,52%,100%{transform:scaleY(1)}49%{transform:scaleY(.12)}}
+@keyframes agent-orb-glow{from{fill:#22d3ee;filter:drop-shadow(0 0 2px #22d3ee)}to{fill:#c5f36b;filter:drop-shadow(0 0 7px #c5f36b)}}
+
+.agent-panel{width:min(360px,calc(100vw - 28px));max-height:min(540px,calc(100vh - 126px));display:flex;flex-direction:column;border-radius:20px;background:#0a1934;border:1px solid #35528d;box-shadow:0 24px 60px #0612288a;color:#eef4ff;overflow:hidden;transform-origin:bottom right;animation:agent-panel-in .28s cubic-bezier(.22,1,.36,1) both}
+@keyframes agent-panel-in{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.agent-head-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:linear-gradient(110deg,#122959,#2b2575);border-bottom:1px solid #36528f}
+.agent-id{display:flex;align-items:center;gap:10px;min-width:0}
+.agent-mini{width:36px;height:36px;border-radius:11px;background:#0c1e42;border:1px solid #4c74c2;display:grid;place-items:center;flex:none}
+.agent-mini svg{width:28px;height:28px}
+.agent-id strong{display:block;font-size:.9rem;line-height:1.15;color:#fff}
+.agent-id span{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;color:#c5f36b;font-weight:700}
+.agent-id span::before{content:"";width:7px;height:7px;border-radius:50%;background:#c5f36b;box-shadow:0 0 8px #c5f36b}
+.agent-close{width:32px;height:32px;border-radius:9px;border:1px solid #ffffff28;background:#ffffff12;color:#fff;font-size:1.15rem;line-height:1;display:grid;place-items:center;transition:background .2s}
+.agent-close:hover{background:#ffffff2a}
+
+.agent-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:radial-gradient(circle at 80% 0%,#16326b66,transparent 60%),#091730}
+.agent-msg{max-width:90%;padding:10px 12px;border-radius:14px;font-size:.84rem;line-height:1.45;animation:agent-msg-in .26s ease-out both}
+.agent-msg.is-bot{align-self:flex-start;background:#132a54;border:1px solid #2b4b87;color:#e8f0ff;border-bottom-left-radius:4px}
+.agent-msg.is-user{align-self:flex-end;background:linear-gradient(120deg,#2563eb,#6d28d9);color:#fff;font-weight:700;border-bottom-right-radius:4px}
+.agent-msg p{margin:0;color:inherit}
+.agent-msg p+p{margin-top:6px}
+.agent-msg a{color:#c5f36b;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+@keyframes agent-msg-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.agent-typing{display:inline-flex;align-items:center;gap:5px;padding:3px 2px}
+.agent-typing i{width:7px;height:7px;border-radius:50%;background:#60a5fa;display:block;animation:agent-dot 1s ease-in-out infinite}
+.agent-typing i:nth-child(2){animation-delay:.16s;background:#a78bfa}
+.agent-typing i:nth-child(3){animation-delay:.32s;background:#c5f36b}
+@keyframes agent-dot{0%,80%,100%{transform:translateY(0);opacity:.45}40%{transform:translateY(-5px);opacity:1}}
+
+.agent-questions{padding:11px 12px 12px;border-top:1px solid #233c70;background:#08152d;display:grid;gap:6px}
+.agent-q-label{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.11em;color:#8da6d4;margin:0 0 2px}
+.agent-q-btn{width:100%;text-align:left;padding:8px 11px;border-radius:10px;border:1px solid #2d4a84;background:#10254d;color:#eaf2ff;font-size:.79rem;font-weight:700;line-height:1.3;transition:background .2s,border-color .2s,transform .18s}
+.agent-q-btn:hover{background:#1b3972;border-color:#c5f36b;color:#fff;transform:translateX(3px)}
+.agent-q-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+@media(max-width:620px){
+  .agent-bot{right:14px;bottom:14px}
+  .agent-launcher{width:64px;height:64px}
+  .agent-svg{width:52px;height:52px}
+  .agent-greet{font-size:.74rem;padding:7px 11px}
+}
