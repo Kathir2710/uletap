@@ -11,7 +11,7 @@ if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
 if (true && !matchMedia("(prefers-reduced-motion: reduce)").matches)
   document.documentElement.classList.add("show-intro");
 </script>
-<link rel="stylesheet" href="./assets/site.css?v=67e2b3d745"><noscript><style>@media(max-width:800px){.nav nav{display:flex;position:static;grid-column:1/-1;box-shadow:none;flex-wrap:wrap;gap:1rem;padding:0}.menu-toggle{display:none}}</style></noscript><script src="./assets/site.js?v=67e2b3d745" defer></script></head>
+<link rel="stylesheet" href="./assets/site.css?v=20261222a"><noscript><style>@media(max-width:800px){.nav nav{display:flex;position:static;grid-column:1/-1;box-shadow:none;flex-wrap:wrap;gap:1rem;padding:0}.menu-toggle{display:none}}</style></noscript><script src="./assets/site.js?v=20261222a" defer></script></head>
 <body><div class="intro" aria-hidden="true"><div class="intro-book"><img src="./assets/mark.png" alt=""><i></i><i></i></div><div class="intro-wordmark"><span class="brand-name">Uletap</span><span class="brand-tagline">Knowledge to Wealth</span></div></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header">
@@ -44,43 +44,229 @@ if (true && !matchMedia("(prefers-reduced-motion: reduce)").matches)
 <section class="section roadmap" id="ai-roadmap">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <p class="eyebrow">Uletap course roadmap</p>
+      <p class="eyebrow">Uletap learning architecture</p>
       <h2>From Start to AI Engineer</h2>
-      <p>Build a foundation in automation and infrastructure, then progress to cloud deployment and applied AI.</p>
+      <p>Follow the live step-by-step pipeline from core automation and infrastructure to cloud deployment and applied AI agents.</p>
     </div>
 
-    <div class="wf-board" aria-label="From Start to AI Engineer course workflow">
-      <div class="wf-row wf-row-top">
-        <div class="wf-phase wf-blue">
-          <span class="wf-phase-badge"><small>Phase 1</small>Foundations</span>
-          <div class="wf-steps">
-            <a class="wf-node" href="./services/index.html#course-2"><span class="wf-num">01</span><span class="wf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><strong>Python Automation</strong><span>Scripts, APIs &amp; scheduled jobs</span></a>
-            <span class="wf-arrow wf-arrow-right" aria-hidden="true"></span>
-            <a class="wf-node" href="./services/index.html#course-6"><span class="wf-num">02</span><span class="wf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg></span><strong>Datacenter Operations</strong><span>Servers, networking &amp; storage</span></a>
-          </div>
+    <div class="arch-stage" data-arch-pipeline data-interval="3600" data-phase="0" aria-label="Interactive From Start to AI Engineer architecture pipeline">
+      <div class="arch-hud">
+        <div class="arch-status">
+          <span class="arch-live-dot" aria-hidden="true"></span>
+          <span class="arch-live-label">Live Pipeline</span>
+          <span class="arch-active-phase" data-arch-phase-label>Phase 1 · Foundations</span>
         </div>
-        <div class="wf-bridge-h" aria-hidden="true"><span class="wf-arrow wf-arrow-right"></span></div>
-        <div class="wf-phase wf-purple">
-          <span class="wf-phase-badge"><small>Phase 2</small>Cloud &amp; Deployment</span>
-          <div class="wf-steps">
-            <a class="wf-node" href="./services/index.html#course-3"><span class="wf-num">03</span><span class="wf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span><strong>Cloud MAAS</strong><span>Provision bare-metal infra</span></a>
-            <span class="wf-arrow wf-arrow-right" aria-hidden="true"></span>
-            <a class="wf-node" href="./services/index.html#course-1"><span class="wf-num">04</span><span class="wf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></span><strong>Kubernetes with CI/CD</strong><span>Deploy, monitor &amp; roll back</span></a>
-          </div>
+
+        <ol class="arch-stepper" aria-label="Architecture steps">
+          <li class="arch-step-item"><button type="button" class="arch-step-dot is-active" data-arch-jump="0" aria-label="Step 1: Python Automation">01</button></li>
+          <li class="arch-step-item"><button type="button" class="arch-step-dot" data-arch-jump="1" aria-label="Step 2: Datacenter Operations">02</button></li>
+          <li class="arch-step-item"><button type="button" class="arch-step-dot" data-arch-jump="2" aria-label="Step 3: Cloud MAAS">03</button></li>
+          <li class="arch-step-item"><button type="button" class="arch-step-dot" data-arch-jump="3" aria-label="Step 4: Kubernetes with CI/CD">04</button></li>
+          <li class="arch-step-item"><button type="button" class="arch-step-dot" data-arch-jump="4" aria-label="Step 5: Mastering Cloud / Claude">05</button></li>
+          <li class="arch-step-item"><button type="button" class="arch-step-dot" data-arch-jump="5" aria-label="Step 6: AI and Its Agents">06</button></li>
+          <li class="arch-step-item"><button type="button" class="arch-step-dot arch-step-goal" data-arch-jump="6" aria-label="Outcome: Industry-Ready AI Engineer">★</button></li>
+        </ol>
+
+        <div class="arch-controls" role="group" aria-label="Pipeline playback controls">
+          <button type="button" class="arch-ctrl-btn" data-arch-prev aria-label="Previous step">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="arch-ctrl-btn arch-ctrl-play" data-arch-toggle aria-label="Pause live animation" aria-pressed="false">
+            <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+            <svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span data-arch-toggle-label>Pause</span>
+          </button>
+          <button type="button" class="arch-ctrl-btn" data-arch-next aria-label="Next step">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
         </div>
       </div>
 
-      <div class="wf-turn-down" aria-hidden="true"><span class="wf-turn-label">cloud ready</span><span class="wf-arrow-down"></span></div>
+      <div class="arch-canvas">
+        <div class="arch-ambient" aria-hidden="true"></div>
+        <svg class="arch-wires" data-arch-wires aria-hidden="true"></svg>
 
-      <div class="wf-row wf-row-bottom">
-        <div class="wf-goal"><span class="wf-goal-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 15 5l4-.5.5 4L22 12l-2.5 3.5-.5 4-4-.5L12 22l-3-3-4 .5-.5-4L2 12l2.5-3.5.5-4 4 .5L12 2Z"/><path d="m9 12 2 2 4-4"/></svg></span><strong>Industry-Ready<br>AI Engineer</strong><span>Portfolio &amp; placement ready</span></div>
-        <div class="wf-bridge-h wf-bridge-left" aria-hidden="true"><span class="wf-bridge-label">ready for work</span><span class="wf-arrow wf-arrow-left"></span></div>
-        <div class="wf-phase wf-green">
-          <span class="wf-phase-badge"><small>Phase 3</small>Applied AI Engineering</span>
-          <div class="wf-steps wf-steps-reverse">
-            <a class="wf-node" href="./services/index.html#course-5"><span class="wf-num">05</span><span class="wf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2h2a4 4 0 0 1 0 8h-2v2a4 4 0 0 1-8 0v-2H6a4 4 0 0 1 0-8h2V6a4 4 0 0 1 4-4Z"/></svg></span><strong>Mastering Cloud / Claude</strong><span>Cloud + AI-assisted workflows</span></a>
-            <span class="wf-arrow wf-arrow-left" aria-hidden="true"></span>
-            <a class="wf-node" href="./services/index.html#course-4"><span class="wf-num">06</span><span class="wf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01M8 17h8"/></svg></span><strong>AI and Its Agents</strong><span>Build &amp; evaluate tool-using agents</span></a>
+        <div class="arch-tiers">
+          <section class="arch-tier tier-blue" data-tier="0" aria-label="Phase 1 Foundations">
+            <header class="arch-tier-head">
+              <span class="arch-tier-tag">Phase 1</span>
+              <h3>Foundations</h3>
+            </header>
+            <div class="arch-tier-nodes">
+              <article class="arch-node is-active" data-arch-node="0" data-phase="0" data-phase-label="Phase 1 · Foundations" data-step="01" data-duration="5 weeks" data-title="Python Automation" data-desc="Automate recurring private and public infrastructure tasks using Python scripting, REST APIs, logging, and scheduled jobs." data-tags="Python Scripting,REST APIs,Logging,Scheduled Jobs" data-href="./services/index.html#course-2" data-cta="Explore Python Course" tabindex="0" role="button" aria-pressed="true">
+                <span class="arch-port port-in" aria-hidden="true"></span>
+                <span class="arch-port port-out" aria-hidden="true"></span>
+                <div class="arch-node-top">
+                  <span class="arch-num">01</span>
+                  <span class="arch-node-state" aria-hidden="true"></span>
+                  <a class="arch-node-link" href="./services/index.html#course-2" aria-label="Open Python Automation course details" tabindex="-1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                  </a>
+                </div>
+                <div class="arch-node-body">
+                  <span class="arch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+                  <div>
+                    <strong>Python Automation</strong>
+                    <p>Scripts, APIs &amp; scheduled jobs</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="arch-node" data-arch-node="1" data-phase="0" data-phase-label="Phase 1 · Foundations" data-step="02" data-duration="By scope" data-title="Datacenter Operations" data-desc="Build core skills in server, network, and storage operations, monitoring, incident handling, and backup/restore runbooks." data-tags="Servers & Storage,Networking,Incident Handling,Runbooks" data-href="./services/index.html#course-6" data-cta="Explore Datacenter Track" tabindex="0" role="button" aria-pressed="false">
+                <span class="arch-port port-in" aria-hidden="true"></span>
+                <span class="arch-port port-out" aria-hidden="true"></span>
+                <div class="arch-node-top">
+                  <span class="arch-num">02</span>
+                  <span class="arch-node-state" aria-hidden="true"></span>
+                  <a class="arch-node-link" href="./services/index.html#course-6" aria-label="Open Datacenter Operations course details" tabindex="-1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                  </a>
+                </div>
+                <div class="arch-node-body">
+                  <span class="arch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg></span>
+                  <div>
+                    <strong>Datacenter Operations</strong>
+                    <p>Servers, networking &amp; storage</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="arch-tier tier-purple" data-tier="1" aria-label="Phase 2 Cloud and Deployment">
+            <header class="arch-tier-head">
+              <span class="arch-tier-tag">Phase 2</span>
+              <h3>Cloud &amp; Deployment</h3>
+            </header>
+            <div class="arch-tier-nodes">
+              <article class="arch-node" data-arch-node="2" data-phase="1" data-phase-label="Phase 2 · Cloud & Deployment" data-step="03" data-duration="4 weeks" data-title="Cloud MAAS" data-desc="Provision bare-metal infrastructure with machine discovery, PXE boot, commissioning, network and storage configuration." data-tags="Bare-Metal Cloud,PXE Boot,Commissioning,Lifecycle Automation" data-href="./services/index.html#course-3" data-cta="Explore Cloud MAAS" tabindex="0" role="button" aria-pressed="false">
+                <span class="arch-port port-in" aria-hidden="true"></span>
+                <span class="arch-port port-out" aria-hidden="true"></span>
+                <div class="arch-node-top">
+                  <span class="arch-num">03</span>
+                  <span class="arch-node-state" aria-hidden="true"></span>
+                  <a class="arch-node-link" href="./services/index.html#course-3" aria-label="Open Cloud MAAS course details" tabindex="-1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                  </a>
+                </div>
+                <div class="arch-node-body">
+                  <span class="arch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+                  <div>
+                    <strong>Cloud MAAS</strong>
+                    <p>Provision bare-metal infra</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="arch-node" data-arch-node="3" data-phase="1" data-phase-label="Phase 2 · Cloud & Deployment" data-step="04" data-duration="6 weeks" data-title="Kubernetes with CI/CD" data-desc="Containerize apps and ship production workloads using Kubernetes clusters, ingress, Helm releases, CI/CD pipelines, and rollbacks." data-tags="Containers,Kubernetes,Helm & CI/CD,Rollbacks" data-href="./services/index.html#course-1" data-cta="Explore Kubernetes Course" tabindex="0" role="button" aria-pressed="false">
+                <span class="arch-port port-in" aria-hidden="true"></span>
+                <span class="arch-port port-out" aria-hidden="true"></span>
+                <div class="arch-node-top">
+                  <span class="arch-num">04</span>
+                  <span class="arch-node-state" aria-hidden="true"></span>
+                  <a class="arch-node-link" href="./services/index.html#course-1" aria-label="Open Kubernetes with CI/CD course details" tabindex="-1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                  </a>
+                </div>
+                <div class="arch-node-body">
+                  <span class="arch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></span>
+                  <div>
+                    <strong>Kubernetes with CI/CD</strong>
+                    <p>Deploy, monitor &amp; roll back</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="arch-tier tier-teal" data-tier="2" aria-label="Phase 3 Applied AI Engineering">
+            <header class="arch-tier-head">
+              <span class="arch-tier-tag">Phase 3</span>
+              <h3>Applied AI</h3>
+            </header>
+            <div class="arch-tier-nodes">
+              <article class="arch-node" data-arch-node="4" data-phase="2" data-phase-label="Phase 3 · Applied AI Engineering" data-step="05" data-duration="6 weeks" data-title="Mastering Cloud / Claude" data-desc="Practice cloud deployment, monitoring, and identity alongside Claude prompting and context design for AI-assisted workflows." data-tags="Cloud Architecture,Monitoring,Claude Workflows,Structured Outputs" data-href="./services/index.html#course-5" data-cta="Explore Cloud / Claude" tabindex="0" role="button" aria-pressed="false">
+                <span class="arch-port port-in" aria-hidden="true"></span>
+                <span class="arch-port port-out" aria-hidden="true"></span>
+                <div class="arch-node-top">
+                  <span class="arch-num">05</span>
+                  <span class="arch-node-state" aria-hidden="true"></span>
+                  <a class="arch-node-link" href="./services/index.html#course-5" aria-label="Open Mastering Cloud / Claude course details" tabindex="-1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                  </a>
+                </div>
+                <div class="arch-node-body">
+                  <span class="arch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2h2a4 4 0 0 1 0 8h-2v2a4 4 0 0 1-8 0v-2H6a4 4 0 0 1 0-8h2V6a4 4 0 0 1 4-4Z"/></svg></span>
+                  <div>
+                    <strong>Mastering Cloud / Claude</strong>
+                    <p>Cloud + AI-assisted workflows</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="arch-node" data-arch-node="5" data-phase="2" data-phase-label="Phase 3 · Applied AI Engineering" data-step="06" data-duration="5 weeks" data-title="AI and Its Agents" data-desc="Design tool-using AI agents with document grounding, state management, permissions, evaluation, and human review." data-tags="LLM Design,Tool Calling,RAG Grounding,Agent Evaluation" data-href="./services/index.html#course-4" data-cta="Explore AI Agents Course" tabindex="0" role="button" aria-pressed="false">
+                <span class="arch-port port-in" aria-hidden="true"></span>
+                <span class="arch-port port-out" aria-hidden="true"></span>
+                <div class="arch-node-top">
+                  <span class="arch-num">06</span>
+                  <span class="arch-node-state" aria-hidden="true"></span>
+                  <a class="arch-node-link" href="./services/index.html#course-4" aria-label="Open AI and Its Agents course details" tabindex="-1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                  </a>
+                </div>
+                <div class="arch-node-body">
+                  <span class="arch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01M8 17h8"/></svg></span>
+                  <div>
+                    <strong>AI and Its Agents</strong>
+                    <p>Build &amp; evaluate tool-using agents</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="arch-tier tier-goal" data-tier="3" aria-label="Career Outcome">
+            <header class="arch-tier-head">
+              <span class="arch-tier-tag">Outcome</span>
+              <h3>Career Ready</h3>
+            </header>
+            <div class="arch-tier-nodes arch-tier-goal-wrap">
+              <article class="arch-node arch-node-goal" data-arch-node="6" data-phase="3" data-phase-label="Outcome · Career Ready" data-step="GOAL" data-duration="Portfolio + Placement" data-title="Industry-Ready AI Engineer" data-desc="Build, deploy, and document a cloud-hosted workflow powered by AI agents—ready for freelancing or IT roles in India and the Middle East." data-tags="Cloud Capstone,Agent Docs,Freelancing,Global Placements" data-href="./services/index.html#placements" data-cta="View Placement Support" tabindex="0" role="button" aria-pressed="false">
+                <span class="arch-port port-in" aria-hidden="true"></span>
+                <div class="arch-goal-orbit" aria-hidden="true">
+                  <span class="arch-goal-ring"></span>
+                  <span class="arch-goal-core">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 15 5l4-.5.5 4L22 12l-2.5 3.5-.5 4-4-.5L12 22l-3-3-4 .5-.5-4L2 12l2.5-3.5.5-4 4 .5L12 2Z"/><path d="m9 12 2 2 4-4"/></svg>
+                  </span>
+                </div>
+                <strong>Industry-Ready<br>AI Engineer</strong>
+                <p>Portfolio &amp; placement ready</p>
+                <span class="arch-goal-chip">Ready for work</span>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="arch-inspector" aria-live="polite">
+        <div class="arch-progress-track" aria-hidden="true"><span class="arch-progress-fill" data-arch-progress></span></div>
+        <div class="arch-inspector-inner" data-arch-panel>
+          <div class="arch-inspector-main">
+            <div class="arch-inspector-meta">
+              <span class="arch-meta-step" data-arch-step>Step 01 / 06</span>
+              <span class="arch-meta-duration" data-arch-duration>5 weeks</span>
+            </div>
+            <h3 data-arch-title>Python Automation</h3>
+            <p data-arch-desc>Automate recurring private and public infrastructure tasks using Python scripting, REST APIs, logging, and scheduled jobs.</p>
+            <ul class="arch-tags" data-arch-tags>
+              <li>Python Scripting</li>
+              <li>REST APIs</li>
+              <li>Logging</li>
+              <li>Scheduled Jobs</li>
+            </ul>
+          </div>
+          <div class="arch-inspector-action">
+            <a class="button lime" data-arch-cta href="./services/index.html#course-2">Explore Python Course</a>
           </div>
         </div>
       </div>

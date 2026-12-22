@@ -257,3 +257,326 @@ if (pathway && "IntersectionObserver" in window) {
     pathway.classList.toggle("cycling", entry.isIntersecting);
   }, { threshold: .15 }).observe(pathway.querySelector(".pillar-grid"));
 }
+
+const archStage = document.querySelector("[data-arch-pipeline]");
+if (archStage) {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const canvas = archStage.querySelector(".arch-canvas");
+  const svg = archStage.querySelector("[data-arch-wires]");
+  const nodes = [...archStage.querySelectorAll("[data-arch-node]")]
+    .sort((a, b) => Number(a.dataset.archNode) - Number(b.dataset.archNode));
+  const tiers = [...archStage.querySelectorAll("[data-tier]")];
+  const stepDots = [...archStage.querySelectorAll("[data-arch-jump]")];
+  const stepItems = [...archStage.querySelectorAll(".arch-step-item")];
+  const phaseLabel = archStage.querySelector("[data-arch-phase-label]");
+  const toggleBtn = archStage.querySelector("[data-arch-toggle]");
+  const toggleLabel = archStage.querySelector("[data-arch-toggle-label]");
+  const prevBtn = archStage.querySelector("[data-arch-prev]");
+  const nextBtn = archStage.querySelector("[data-arch-next]");
+  const progressBar = archStage.querySelector("[data-arch-progress]");
+  const panel = archStage.querySelector("[data-arch-panel]");
+  const metaStep = archStage.querySelector("[data-arch-step]");
+  const metaDuration = archStage.querySelector("[data-arch-duration]");
+  const titleEl = archStage.querySelector("[data-arch-title]");
+  const descEl = archStage.querySelector("[data-arch-desc]");
+  const tagsEl = archStage.querySelector("[data-arch-tags]");
+  const ctaEl = archStage.querySelector("[data-arch-cta]");
+  const intervalMs = Number(archStage.dataset.interval || 3600);
+
+  let current = 0;
+  let userPaused = false;
+  let hovered = false;
+  let inView = false;
+  let timerId = 0;
+  let rafId = 0;
+  let wireEntries = [];
+  let swapTimer = 0;
+
+  archStage.style.setProperty("--arch-dur", `${intervalMs}ms`);
+
+  function isAutoRunning() {
+    return !reducedMotion.matches && !userPaused && !hovered && inView && !document.hidden;
+  }
+
+  function svgEl(tag, attrs = {}) {
+    const el = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    return el;
+  }
+
+  function buildConnectorPath(fromNode, toNode, canvasRect) {
+    const a = fromNode.getBoundingClientRect();
+    const b = toNode.getBoundingClientRect();
+    const ax = a.left - canvasRect.left;
+    const ay = a.top - canvasRect.top;
+    const bx = b.left - canvasRect.left;
+    const by = b.top - canvasRect.top;
+
+    const sameColumn = Math.abs((ax + a.width / 2) - (bx + b.width / 2)) < Math.max(a.width, b.width) * 0.65;
+    if (sameColumn) {
+      const x1 = ax + a.width / 2;
+      const y1 = ay + a.height;
+      const x2 = bx + b.width / 2;
+      const y2 = by;
+      const midY = (y1 + y2) / 2;
+      return `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
+    }
+
+    const movingRight = bx > ax;
+    const x1 = movingRight ? ax + a.width : ax;
+    const y1 = ay + a.height / 2;
+    const x2 = movingRight ? bx : bx + b.width;
+    const y2 = by + b.height / 2;
+    const bend = Math.max(36, Math.abs(x2 - x1) * 0.52) * (movingRight ? 1 : -1);
+    return `M ${x1} ${y1} C ${x1 + bend} ${y1}, ${x2 - bend} ${y2}, ${x2} ${y2}`;
+  }
+
+  function drawWires() {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    svg.setAttribute("viewBox", `0 0 ${rect.width} ${rect.height}`);
+    svg.setAttribute("width", String(rect.width));
+    svg.setAttribute("height", String(rect.height));
+    svg.replaceChildren();
+
+    const defs = svgEl("defs");
+    const grad = svgEl("linearGradient", {
+      id: "arch-wire-grad",
+      gradientUnits: "userSpaceOnUse",
+      x1: "0",
+      y1: "0",
+      x2: String(rect.width),
+      y2: "0"
+    });
+    grad.append(
+      svgEl("stop", { offset: "0%", "stop-color": "#5294ff" }),
+      svgEl("stop", { offset: "45%", "stop-color": "#a78bfa" }),
+      svgEl("stop", { offset: "78%", "stop-color": "#2dd4bf" }),
+      svgEl("stop", { offset: "100%", "stop-color": "#c5f36b" })
+    );
+    defs.append(grad);
+    svg.append(defs);
+
+    wireEntries = [];
+    for (let i = 0; i < nodes.length - 1; i++) {
+      const d = buildConnectorPath(nodes[i], nodes[i + 1], rect);
+      const base = svgEl("path", { d, class: "arch-wire-base" });
+      const lit = svgEl("path", { d, class: "arch-wire-lit is-dim" });
+      const packetGroup = svgEl("g", { class: "arch-packet-glow", opacity: "0" });
+      const trail2 = svgEl("circle", { r: "3", fill: "#c5f36b", opacity: "0.28" });
+      const trail1 = svgEl("circle", { r: "4.2", fill: "#ffffff", opacity: "0.52" });
+      const head = svgEl("circle", { r: "5.2", fill: "#c5f36b" });
+      packetGroup.append(trail2, trail1, head);
+
+      svg.append(base, lit, packetGroup);
+      let length = 0;
+      try {
+        length = lit.getTotalLength();
+      } catch {
+        length = 0;
+      }
+      wireEntries.push({ index: i, lit, length, packetGroup, head, trail1, trail2, offset: (i * 0.27) % 1 });
+    }
+    syncWireStates();
+  }
+
+  function syncWireStates() {
+    wireEntries.forEach((wire) => {
+      const isLit = wire.index < current;
+      const isLeading = wire.index === current - 1;
+      wire.lit.classList.toggle("is-dim", !isLit);
+      wire.lit.classList.toggle("is-active", isLit);
+      wire.head.setAttribute("fill", isLeading ? "#c5f36b" : "#7dd3fc");
+      wire.trail2.setAttribute("fill", isLeading ? "#c5f36b" : "#5294ff");
+      if (reducedMotion.matches || !isLit) {
+        wire.packetGroup.setAttribute("opacity", "0");
+      }
+    });
+  }
+
+  let lastFrame = performance.now();
+  function animatePackets(now) {
+    const dt = Math.min((now - lastFrame) / 1000, 0.08);
+    lastFrame = now;
+
+    if (!reducedMotion.matches && !userPaused && inView && !document.hidden) {
+      for (const wire of wireEntries) {
+        if (!wire.length || wire.index >= current) continue;
+        const isLeading = wire.index === current - 1;
+        const speed = isLeading ? 0.62 : 0.26;
+        wire.offset = (wire.offset + dt * speed) % 1;
+
+        const pHead = wire.lit.getPointAtLength(wire.offset * wire.length);
+        const p1 = wire.lit.getPointAtLength(Math.max(0, wire.offset - 0.07) * wire.length);
+        const p2 = wire.lit.getPointAtLength(Math.max(0, wire.offset - 0.14) * wire.length);
+
+        wire.head.setAttribute("cx", String(pHead.x));
+        wire.head.setAttribute("cy", String(pHead.y));
+        wire.trail1.setAttribute("cx", String(p1.x));
+        wire.trail1.setAttribute("cy", String(p1.y));
+        wire.trail2.setAttribute("cx", String(p2.x));
+        wire.trail2.setAttribute("cy", String(p2.y));
+        wire.packetGroup.setAttribute("opacity", isLeading ? "1" : "0.62");
+      }
+    }
+    rafId = requestAnimationFrame(animatePackets);
+  }
+
+  function restartProgressBar() {
+    progressBar.classList.remove("is-running");
+    void progressBar.offsetWidth;
+    if (isAutoRunning()) {
+      progressBar.classList.add("is-running");
+    }
+  }
+
+  function scheduleNext() {
+    clearTimeout(timerId);
+    restartProgressBar();
+    if (isAutoRunning()) {
+      timerId = setTimeout(() => {
+        setActiveStep((current + 1) % nodes.length);
+      }, intervalMs);
+    }
+  }
+
+  function applyInspector(node) {
+    const isGoal = node.dataset.step === "GOAL";
+    metaStep.textContent = isGoal ? "Final Outcome" : `Step ${node.dataset.step} / 06`;
+    metaDuration.textContent = node.dataset.duration || "";
+    titleEl.textContent = node.dataset.title || "";
+    descEl.textContent = node.dataset.desc || "";
+    ctaEl.textContent = node.dataset.cta || "Explore Course";
+    ctaEl.href = node.dataset.href || "./services/index.html#training";
+    tagsEl.replaceChildren();
+    (node.dataset.tags || "").split(",").filter(Boolean).forEach((tag) => {
+      const li = document.createElement("li");
+      li.textContent = tag.trim();
+      tagsEl.append(li);
+    });
+  }
+
+  function updateInspector(node) {
+    clearTimeout(swapTimer);
+    if (reducedMotion.matches) {
+      applyInspector(node);
+      panel.classList.remove("is-swapping");
+      return;
+    }
+    panel.classList.add("is-swapping");
+    swapTimer = setTimeout(() => {
+      applyInspector(node);
+      panel.classList.remove("is-swapping");
+    }, 140);
+  }
+
+  function setActiveStep(index, { instant = false } = {}) {
+    current = (index + nodes.length) % nodes.length;
+    const activeNode = nodes[current];
+    const phase = activeNode.dataset.phase || "0";
+
+    archStage.dataset.phase = phase;
+    phaseLabel.textContent = activeNode.dataset.phaseLabel || "";
+
+    nodes.forEach((node, i) => {
+      const isActive = i === current;
+      const isDone = i < current;
+      node.classList.toggle("is-active", isActive);
+      node.classList.toggle("is-done", isDone);
+      node.classList.toggle("is-upcoming", i > current);
+      node.setAttribute("aria-pressed", String(isActive));
+    });
+
+    tiers.forEach((tier) => {
+      tier.classList.toggle("is-tier-active", tier.dataset.tier === phase);
+    });
+
+    stepDots.forEach((dot, i) => {
+      dot.classList.toggle("is-active", i === current);
+      dot.classList.toggle("is-done", i < current);
+    });
+
+    stepItems.forEach((item, i) => {
+      item.classList.toggle("is-done", i < current);
+    });
+
+    syncWireStates();
+    if (instant) {
+      applyInspector(activeNode);
+    } else {
+      updateInspector(activeNode);
+    }
+
+    scheduleNext();
+  }
+
+  function setPaused(nextPaused) {
+    userPaused = nextPaused;
+    archStage.classList.toggle("is-paused", userPaused || reducedMotion.matches);
+    toggleBtn.setAttribute("aria-pressed", String(userPaused));
+    toggleBtn.setAttribute("aria-label", userPaused ? "Play live animation" : "Pause live animation");
+    toggleLabel.textContent = userPaused ? "Play" : "Pause";
+    scheduleNext();
+  }
+
+  nodes.forEach((node, index) => {
+    node.addEventListener("click", (event) => {
+      if (event.target.closest(".arch-node-link")) return;
+      setActiveStep(index);
+    });
+    node.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        setActiveStep(index);
+      }
+    });
+  });
+
+  stepDots.forEach((dot, index) => {
+    dot.addEventListener("click", () => setActiveStep(index));
+  });
+
+  prevBtn.addEventListener("click", () => setActiveStep(current - 1));
+  nextBtn.addEventListener("click", () => setActiveStep(current + 1));
+  toggleBtn.addEventListener("click", () => setPaused(!userPaused));
+
+  archStage.addEventListener("mouseenter", () => {
+    hovered = true;
+    scheduleNext();
+  });
+  archStage.addEventListener("mouseleave", () => {
+    hovered = false;
+    scheduleNext();
+  });
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      scheduleNext();
+    }, { threshold: 0.2 }).observe(archStage);
+  } else {
+    inView = true;
+  }
+
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(() => drawWires()).observe(canvas);
+  }
+  window.addEventListener("resize", drawWires);
+  document.addEventListener("visibilitychange", scheduleNext);
+  reducedMotion.addEventListener("change", () => {
+    archStage.classList.toggle("is-paused", userPaused || reducedMotion.matches);
+    toggleBtn.hidden = reducedMotion.matches;
+    syncWireStates();
+    scheduleNext();
+  });
+
+  toggleBtn.hidden = reducedMotion.matches;
+  archStage.classList.toggle("is-paused", reducedMotion.matches);
+  setActiveStep(0, { instant: true });
+  requestAnimationFrame(() => {
+    drawWires();
+    if (!rafId) rafId = requestAnimationFrame(animatePackets);
+  });
+  window.addEventListener("load", drawWires, { once: true });
+}
